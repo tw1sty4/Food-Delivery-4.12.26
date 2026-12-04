@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍕 Food Delivery Express — Вход и регистрация</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="auth">
+    <script>if(localStorage.getItem('site_theme')==='dark')document.body.classList.add('dark-theme');</script>
+    <button id="theme-toggle" class="theme-btn">🌓 Сменить тему</button>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-logo">🍕</div>
+            <h2>Food Delivery Express</h2>
+            <p class="auth-subtitle">Вкусная еда с доставкой за 30 минут</p>
+            <div class="auth-tabs">
+                <button type="button" id="tab-login" class="tab-btn active">Вход</button>
+                <button type="button" id="tab-register" class="tab-btn">Регистрация</button>
+                <button type="button" id="tab-reset" class="tab-btn">Сброс</button>
+            </div>
+            <div id="auth-fields-container" style="display: flex; flex-direction: column;">
+                <div class="input-group" id="group-username" style="order: 1;">
+                    <label for="auth-username">Логин</label>
+                    <input type="text" id="auth-username" placeholder="Введите ваш логин">
+                    <span class="field-error" id="err-username"></span>
+                </div>
+                <div class="input-group" id="group-password" style="order: 2;">
+                    <label for="auth-password" id="password-label">Пароль</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="auth-password" placeholder="Введите пароль">
+                        <button type="button" id="toggle-password-eye" class="eye-btn" title="Показать / скрыть пароль">👁️</button>
+                    </div>
+                    <span class="field-error" id="err-password"></span>
+                </div>
+                <div class="input-group hidden" id="group-secret" style="order: 3;">
+                    <label for="auth-secret">Кодовое слово (для восстановления)</label>
+                    <input type="text" id="auth-secret" placeholder="Например: кличка питомца">
+                    <span class="field-error" id="err-secret"></span>
+                </div>
+            </div>
+            <button type="button" id="auth-submit-btn" class="main-auth-btn">Войти в аккаунт</button>
+            <p id="auth-error" class="error-text"></p>
+        </div>
+    </div>
+    <script src="/app.js"></script>
+</body>
+</html>

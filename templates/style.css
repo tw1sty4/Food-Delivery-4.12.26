@@ -1,0 +1,425 @@
+/* Переменные для СВЕТЛОЙ темы */
+:root {
+    --bg-color: #f4f5f7;
+    --card-bg: #ffffff;
+    --text-color: #222222;
+    --muted-text: #6e7681;
+    --border-color: #e1e4e8;
+    --accent-color: #ff5722;
+    --accent-hover: #e64a19;
+    --input-bg: #f8f9fa;
+    --error-color: #e53935;
+}
+
+/* Переменные для ТЕМНОЙ темы */
+body.dark-theme {
+    --bg-color: #121212;
+    --card-bg: #1c1c1e;
+    --text-color: #f0f0f0;
+    --muted-text: #9ca3af;
+    --border-color: #2e2e32;
+    --accent-color: #ff7043;
+    --accent-hover: #ff5722;
+    --input-bg: #262629;
+    --error-color: #ff5252;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+/* Кнопка смены темы в правом верхнем углу */
+.theme-btn {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    padding: 9px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+    transition: transform 0.15s;
+}
+.theme-btn:hover { transform: scale(1.03); }
+
+/* --- ЭКРАН АВТОРИЗАЦИИ --- */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    width: 100%;
+    max-width: 420px;
+    padding: 36px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.auth-logo { font-size: 46px; margin-bottom: 6px; }
+.auth-card h2 { margin: 0 0 4px 0; font-size: 24px; }
+.auth-subtitle { margin: 0 0 22px 0; font-size: 14px; color: var(--muted-text); }
+
+.auth-tabs {
+    display: flex;
+    background-color: var(--input-bg);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border-color);
+}
+
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted-text);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.tab-btn.active {
+    background-color: var(--card-bg);
+    color: var(--accent-color);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Поля ввода и профессиональная подсветка ошибок */
+.input-group {
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--muted-text);
+}
+
+.input-group input, .styled-select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus, .styled-select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.15);
+}
+
+/* Подсветка незаполненного / ошибочного поля */
+.input-group.has-error input {
+    border-color: var(--error-color) !important;
+    box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.18) !important;
+    animation: shake 0.3s ease-in-out;
+}
+
+.field-error {
+    display: block;
+    color: var(--error-color);
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 5px;
+    min-height: 15px;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Поле пароля с глазиком */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 44px;
+}
+
+.eye-btn {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 6px;
+    color: var(--muted-text);
+    user-select: none;
+    transition: opacity 0.15s;
+}
+.eye-btn:hover { opacity: 0.75; }
+
+.main-auth-btn, .menu-btn {
+    width: 100%;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    padding: 13px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.2s;
+}
+.main-auth-btn:hover, .menu-btn:hover { background-color: var(--accent-hover); }
+
+.secondary-btn {
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.error-text {
+    color: var(--error-color);
+    font-size: 14px;
+    margin-top: 12px;
+    min-height: 18px;
+}
+
+/* --- ОСНОВНОЕ ПРИЛОЖЕНИЕ И НАВИГАЦИЯ --- */
+.app-container {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 72px 20px 50px 20px;
+}
+
+.top-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 14px 22px;
+    border-radius: 14px;
+    margin-bottom: 26px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.brand-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    background: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 9px 15px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.nav-btn.active {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border-color: var(--accent-color);
+}
+
+.badge {
+    background-color: #ffffff;
+    color: var(--accent-color);
+    padding: 1px 7px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+.nav-btn:not(.active) .badge {
+    background-color: var(--accent-color);
+    color: #ffffff;
+}
+
+.logout-btn {
+    background: none;
+    border: 1px solid var(--error-color);
+    color: var(--error-color);
+    padding: 9px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* --- БАННЕР РЕСТОРАНА И КАРТОЧКИ БЛЮД --- */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.restaurant-banner {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    padding: 20px;
+}
+
+.banner-img {
+    width: 280px;
+    height: 185px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.banner-badges {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.rating-pill, .time-pill {
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+}
+
+.dish-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.restaurant-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+.dish-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 0;
+}
+
+.dish-weight {
+    font-size: 13px;
+    color: var(--muted-text);
+}
+
+.dish-price {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* --- ЭЛЕМЕНТЫ КОРЗИНЫ И ЗАКАЗОВ --- */
+.cart-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--input-bg);
+    color: var(--text-color);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.order-card {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background-color: var(--input-bg);
+}
+
+.status-badge {
+    background-color: rgba(40, 167, 69, 0.15);
+    color: #28a745;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 700px) {
+    .restaurant-banner { flex-direction: column; }
+    .banner-img { width: 100%; height: 200px; }
+}

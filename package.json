@@ -1,0 +1,9 @@
+{
+  "name": "delivery-project-web",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.js",
+  "dependencies": {
+    "sqlite3": "^6.0.1"
+  }
+}

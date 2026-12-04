@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍕 Food Delivery Express — Каталог</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="catalog">
+    <script>if(localStorage.getItem('site_theme')==='dark')document.body.classList.add('dark-theme');</script>
+    <button id="theme-toggle" class="theme-btn">🌓 Сменить тему</button>
+    <div class="app-container">
+        <header class="top-navbar">
+            <a href="/catalog.html" class="brand-box" style="text-decoration: none; color: inherit;">
+                <span style="font-size: 28px;">🍕</span>
+                <div>
+                    <h1 style="font-size: 20px; margin: 0;">Food Delivery Express</h1>
+                    <span style="font-size: 13px; color: var(--muted-text);">Привет, <strong id="user-display-name"></strong>!<script>document.getElementById("user-display-name").textContent=localStorage.getItem("bp_username")||"";</script></span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="/catalog.html" class="nav-btn active" style="text-decoration: none;">🏪 Каталог</a>
+                <a href="/cart.html" class="nav-btn" style="text-decoration: none;">🛒 Корзина <span id="nav-cart-badge" class="badge">0</span></a>
+                <a href="/orders.html" class="nav-btn" style="text-decoration: none;">📦 Мои заказы</a>
+                <button type="button" id="logout-btn" class="logout-btn">🚪 Выйти</button>
+            </nav>
+        </header>
+        <main>
+            <h2 style="margin: 0 0 20px 0;">Каталог ресторанов</h2>
+            <div class="restaurant-banner card">
+                <img src="/restaurant.jpg" alt="Ресторан Бургер-Пицца" class="banner-img">
+                <div class="banner-info" style="flex: 1;">
+                    <div class="banner-badges">
+                        <span class="rating-pill">⭐ <span id="rest-rating">4.9</span></span>
+                        <span class="time-pill">🚀 Доставка 25–35 мин</span>
+                        <span class="time-pill">📍 <span id="rest-address">ул. Пушкина, д. 10</span></span>
+                    </div>
+                    <h2 id="rest-name" style="margin: 12px 0 8px 0; font-size: 28px;">Бургер-Пицца</h2>
+                    <p id="rest-desc" style="margin: 0 0 20px 0; color: var(--muted-text); line-height: 1.5;">
+                        Сочные авторские бургеры на гриле и горячая итальянская пицца на тонком тесте. Доставка за 30 минут!
+                    </p>
+                    <a href="/menu.html" class="main-auth-btn" style="display: inline-block; width: auto; text-decoration: none; padding: 13px 26px;">
+                        🍽️ Меню ресторана →
+                    </a>
+                </div>
+            </div>
+            <div class="grid-container" style="margin-top: 28px;">
+                <div class="card">
+                    <h3>🔥 Всегда горячим</h3>
+                    <p style="color: var(--muted-text); margin: 0;">Доставляем в термосумках прямо из печи и с гриля за 30 минут.</p>
+                </div>
+                <div class="card">
+                    <h3>🥩 Свежие продукты</h3>
+                    <p style="color: var(--muted-text); margin: 0;">Мраморная говядина, итальянская мука и натуральная моцарелла каждый день.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/app.js"></script>
+</body>
+</html>
+
+

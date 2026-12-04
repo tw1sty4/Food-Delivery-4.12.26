@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍕 Food Delivery Express — Корзина</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="cart">
+    <script>if(localStorage.getItem('site_theme')==='dark')document.body.classList.add('dark-theme');</script>
+    <button id="theme-toggle" class="theme-btn">🌓 Сменить тему</button>
+    <div class="app-container">
+        <header class="top-navbar">
+            <a href="/catalog.html" class="brand-box" style="text-decoration: none; color: inherit;">
+                <span style="font-size: 28px;">🍕</span>
+                <div>
+                    <h1 style="font-size: 20px; margin: 0;">Food Delivery Express</h1>
+                    <span style="font-size: 13px; color: var(--muted-text);">Привет, <strong id="user-display-name"></strong>!<script>document.getElementById("user-display-name").textContent=localStorage.getItem("bp_username")||"";</script></span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="/catalog.html" class="nav-btn" style="text-decoration: none;">🏪 Каталог</a>
+                <a href="/cart.html" class="nav-btn active" style="text-decoration: none;">🛒 Корзина <span id="nav-cart-badge" class="badge">0</span></a>
+                <a href="/orders.html" class="nav-btn" style="text-decoration: none;">📦 Мои заказы</a>
+                <button type="button" id="logout-btn" class="logout-btn">🚪 Выйти</button>
+            </nav>
+        </header>
+        <main>
+            <div class="card" style="max-width: 720px; margin: 0 auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                    <h2 style="margin: 0;">🛒 Ваша корзина</h2>
+                    <a href="/menu.html" class="secondary-btn" style="text-decoration: none;">← Вернуться в меню</a>
+                </div>
+                <div id="cart-page-list"></div>
+                <div id="cart-summary-box" class="hidden" style="margin-top: 24px; padding-top: 20px; border-top: 2px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+                    <div>
+                        <span style="color: var(--muted-text); font-size: 14px;">Итого к оплате:</span>
+                        <div style="font-size: 26px; font-weight: bold;"><span id="cart-page-total">0</span> ₽</div>
+                    </div>
+                    <a href="/checkout.html" class="main-auth-btn" style="display: inline-block; width: auto; text-decoration: none; padding: 14px 28px; margin: 0;">
+                        Перейти к оформлению →
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/app.js"></script>
+</body>
+</html>
+
+

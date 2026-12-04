@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍕 Food Delivery Express — Оформление заказа</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="checkout">
+    <script>if(localStorage.getItem('site_theme')==='dark')document.body.classList.add('dark-theme');</script>
+    <button id="theme-toggle" class="theme-btn">🌓 Сменить тему</button>
+    <div class="app-container">
+        <header class="top-navbar">
+            <a href="/catalog.html" class="brand-box" style="text-decoration: none; color: inherit;">
+                <span style="font-size: 28px;">🍕</span>
+                <div>
+                    <h1 style="font-size: 20px; margin: 0;">Food Delivery Express</h1>
+                    <span style="font-size: 13px; color: var(--muted-text);">Привет, <strong id="user-display-name"></strong>!<script>document.getElementById("user-display-name").textContent=localStorage.getItem("bp_username")||"";</script></span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="/catalog.html" class="nav-btn" style="text-decoration: none;">🏪 Каталог</a>
+                <a href="/cart.html" class="nav-btn" style="text-decoration: none;">🛒 Корзина <span id="nav-cart-badge" class="badge">0</span></a>
+                <a href="/orders.html" class="nav-btn" style="text-decoration: none;">📦 Мои заказы</a>
+                <button type="button" id="logout-btn" class="logout-btn">🚪 Выйти</button>
+            </nav>
+        </header>
+        <main>
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                    <h2 style="margin: 0;">🧾 Оформление заказа</h2>
+                    <a href="/cart.html" class="secondary-btn" style="text-decoration: none;">← В корзину</a>
+                </div>
+                <div id="checkout-items-preview" style="background: var(--input-bg); padding: 14px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; line-height: 1.6;"></div>
+                <div class="input-group" id="group-address">
+                    <label for="delivery-address">Адрес доставки *</label>
+                    <input type="text" id="delivery-address" placeholder="Например: ул. Ленина, д. 15, кв. 42">
+                    <span class="field-error" id="err-address"></span>
+                </div>
+                <div class="input-group">
+                    <label for="payment-method">Способ оплаты</label>
+                    <select id="payment-method" class="styled-select">
+                        <option value="Картой онлайн">💳 Картой онлайн</option>
+                        <option value="Картой курьеру">📱 Картой курьеру при получении</option>
+                        <option value="Наличными курьеру">💵 Наличными курьеру</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="order-comment">Комментарий курьеру (необязательно)</label>
+                    <input type="text" id="order-comment" placeholder="Код домофона, этаж или пожелания к заказу">
+                </div>
+                <button type="button" id="confirm-order-btn" class="main-auth-btn">
+                    Подтвердить заказ на <span id="checkout-total-btn">0</span> ₽
+                </button>
+            </div>
+        </main>
+    </div>
+    <script src="/app.js"></script>
+</body>
+</html>
+
+
